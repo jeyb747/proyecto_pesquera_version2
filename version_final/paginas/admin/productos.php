@@ -69,11 +69,12 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/version_final/php/controlador/product
                     <!-- NOMBRE -->
                     <div class="col-md-6">
 
-                        <label class="form-label fw-semibold">
+                        <label for="producto-nombre" class="form-label fw-semibold">
                             Nombre
                         </label>
 
                         <input
+                            id="producto-nombre"
                             type="text"
                             name="nombre"
                             class="form-control"
@@ -85,11 +86,12 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/version_final/php/controlador/product
                     <!-- PRECIO -->
                     <div class="col-md-6">
 
-                        <label class="form-label fw-semibold">
+                        <label for="producto-precio" class="form-label fw-semibold">
                             Precio
                         </label>
 
                         <input
+                            id="producto-precio"
                             type="number"
                             name="precio"
                             class="form-control"
@@ -101,11 +103,12 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/version_final/php/controlador/product
                     <!-- CATEGORIA -->
                     <div class="col-md-6">
 
-                        <label class="form-label fw-semibold">
+                        <label for="producto-categoria" class="form-label fw-semibold">
                             Categoría
                         </label>
 
                         <input
+                            id="producto-categoria"
                             type="text"
                             name="categoria"
                             class="form-control"
@@ -117,11 +120,12 @@ require_once($_SERVER['DOCUMENT_ROOT'] . "/version_final/php/controlador/product
                     <!-- DESCRIPCION -->
                     <div class="col-md-6">
 
-                        <label class="form-label fw-semibold">
+                        <label for="producto-descripcion" class="form-label fw-semibold">
                             Descripción
                         </label>
 
                         <input
+                            id="producto-descripcion"
                             type="text"
                             name="descripcion"
                             class="form-control"

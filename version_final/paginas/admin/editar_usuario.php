@@ -112,13 +112,14 @@ if (!$user) {
                     <!-- NOMBRE -->
                     <div class="mb-3">
 
-                        <label class="form-label fw-semibold">
+                        <label for="usuario-nombre" class="form-label fw-semibold">
 
                             Nombre
 
                         </label>
 
                         <input
+                            id="usuario-nombre"
                             type="text"
                             name="nombre"
                             class="form-control"
@@ -130,13 +131,14 @@ if (!$user) {
                     <!-- CORREO -->
                     <div class="mb-3">
 
-                        <label class="form-label fw-semibold">
+                        <label for="usuario-correo" class="form-label fw-semibold">
 
                             Correo electrónico
 
                         </label>
 
                         <input
+                            id="usuario-correo"
                             type="email"
                             name="correo"
                             class="form-control"
@@ -148,13 +150,14 @@ if (!$user) {
                     <!-- ROL -->
                     <div class="mb-4">
 
-                        <label class="form-label fw-semibold">
+                        <label for="usuario-rol" class="form-label fw-semibold">
 
                             Rol del usuario
 
                         </label>
 
                         <select
+                            id="usuario-rol"
                             name="rol"
                             class="form-select">
 

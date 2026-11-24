@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../css/domicilio.css?v=2">
 
   <!-- JS -->
-  <script defer src="../js/domicilio.js"></script>
+  <script defer src="/js/domicilio.js"></script>
 
 </head>
 

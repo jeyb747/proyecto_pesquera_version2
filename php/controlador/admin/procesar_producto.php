@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once(__DIR__ . "/../../modelo/conexion.php");
+require_once(__DIR__ . "/helpers_admin.php");
 
 // 🔒 CONTROL DE SEGURIDAD
 if (!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin') {
@@ -14,33 +15,13 @@ switch ($accion) {
     
     // 🟦 CREAR COLUMNA FÍSICA DINÁMICA
     case 'crear_columna':
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $nombre_col = $_POST['nombre_columna'] ?? '';
-            $tipo_col = $_POST['tipo_columna'] ?? '';
-            
-            if (preg_match('/\A[a-zA-Z][a-zA-Z0-9_]{0,63}\z/D', $nombre_col) && in_array($tipo_col, ['VARCHAR(255) DEFAULT NULL', 'TEXT DEFAULT NULL', 'INT DEFAULT 0', 'DECIMAL(10,2) DEFAULT 0.00', 'DATE DEFAULT NULL'], true)) {
-                $query = "ALTER TABLE productos ADD COLUMN `$nombre_col` $tipo_col";
-                mysqli_query($conexion, $query);
-            }
-        }
+        procesar_columna_dinamica($conexion, 'productos', ['id', 'nombre', 'descripcion', 'precio', 'stock', 'estado', 'imagen', 'fecha_creacion']);
         break;
 
-    // 🟥 ELIMINAR COLUMNA FÍSICA DINÁMICA
     case 'eliminar_columna':
-        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $nombre_col = $_POST['nombre_columna'] ?? '';
-            
-            // Protección crítica de campos maestros de la tabla productos
-            $columnas_vitales = ['id', 'nombre', 'descripcion', 'precio', 'stock', 'estado', 'imagen', 'fecha_creacion'];
-            
-            if (preg_match('/\A[a-zA-Z][a-zA-Z0-9_]{0,63}\z/D', $nombre_col) && !in_array($nombre_col, $columnas_vitales, true)) {
-                $query = "ALTER TABLE productos DROP COLUMN `$nombre_col`";
-                mysqli_query($conexion, $query);
-            }
-        }
+        procesar_columna_dinamica($conexion, 'productos', ['id', 'nombre', 'descripcion', 'precio', 'stock', 'estado', 'imagen', 'fecha_creacion']);
         break;
 
-    // 🟩 INSERTAR NUEVO REGISTRO EN LA TABLA
     case 'crear':
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $nombre = $_POST['nombre'] ?? '';
@@ -58,15 +39,9 @@ switch ($accion) {
 
     // ❌ ELIMINAR FILA DE PRODUCTO
     case 'eliminar':
-        if (isset($_GET['id'])) {
-            $id = filter_var($_GET['id'], FILTER_VALIDATE_INT);
-            if ($id !== false && $id > 0) {
-                $stmt = $conexion->prepare('DELETE FROM productos WHERE id = ?');
-                $stmt->bind_param('i', $id);
-                $stmt->execute();
-            }
-        }
+        eliminar_registro_por_id($conexion, 'productos');
         break;
+
 }
 
 // 🔄 REGRESO CON MEDIDAS VISUALES CORRECTAS

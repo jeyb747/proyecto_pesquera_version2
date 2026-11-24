@@ -256,7 +256,7 @@
 
 <!-- JS -->
 <script defer src="../js/script.js"></script>
-<script defer src="../js/carrito.js"></script>
+<script defer src="/js/carrito.js"></script>
 
 </body>
 </html>
