@@ -59,7 +59,7 @@
         <form 
           id="formRegistro"
           class="registro-form"
-          action="../php/controlador/registro.php"
+          action="/paginas/procesar_registro.php"
           method="POST"
         >
 
